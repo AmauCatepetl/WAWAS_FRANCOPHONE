@@ -10,7 +10,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#e63946">
 
-    <title>The Warning - France 2027</title>
+    <title>The Warning - Francophone 2027</title>
     <style>
 body { 
     background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('wawas_affiche_lyon_paris.jpeg');
@@ -57,8 +57,13 @@ body {
 
     <script>
     // Dates cibles (Mars = Heure d'hiver en France, soit UTC+1)
+    const targetDateBarcelone = new Date("2027-03-10T20:00:00+01:00").getTime();
     const targetDateLyon = new Date("2027-03-12T20:00:00+01:00").getTime();
+    const targetDateMilan = new Date("2027-03-14T20:00:00+01:00").getTime();
     const targetDateParis = new Date("2027-03-23T20:00:00+01:00").getTime();
+    const targetDateBelgique = new Date("2027-03-26T20:00:00+01:00").getTime();
+    const targetDateLuxembourg = new Date("2027-03-27T20:00:00+01:00").getTime();
+    const targetDateMontreal = new Date("2027-05-09T20:00:00-05:00").getTime();
 
     const timer = setInterval(function() {
         const now = new Date().getTime();
@@ -67,35 +72,66 @@ body {
         const isDaylightSaving = new Date().getTimezoneOffset() < -60;
         const offset = isDaylightSaving ? 3600000 : 0;
 
+        const distanceBarcelone = (targetDateBarcelone - now) - offset;
         const distanceLyon = (targetDateLyon - now) - offset;
+        const distanceMilan = (targetDateMilan - now) - offset;
         const distanceParis = (targetDateParis - now) - offset;
+        const distanceBelgique = (targetDateBelgique - now) - offset;
+        const distanceLuxembourg = (targetDateLuxembourg - now) - offset;
+        const distanceMontreal = (targetDateMontreal - now) - offset;
 
+        const daysBarcelone = Math.floor(distanceBarcelone / (1000 * 60 * 60 * 24));
+        const hoursBarcelone = Math.floor((distanceBarcelone % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutesBarcelone = Math.floor((distanceBarcelone % (1000 * 60 * 60)) / (1000 * 60));
+        const secondsBarcelone = Math.floor((distanceBarcelone % (1000 * 60)) / 1000);
+        
         const daysLyon = Math.floor(distanceLyon / (1000 * 60 * 60 * 24));
         const hoursLyon = Math.floor((distanceLyon % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
         const minutesLyon = Math.floor((distanceLyon % (1000 * 60 * 60)) / (1000 * 60));
         const secondsLyon = Math.floor((distanceLyon % (1000 * 60)) / 1000);
+
+        const daysMilan = Math.floor(distanceMilan / (1000 * 60 * 60 * 24));
+        const hoursMilan = Math.floor((distanceMilan % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutesMilan = Math.floor((distanceMilan % (1000 * 60 * 60)) / (1000 * 60));
+        const secondsMilan = Math.floor((distanceMilan % (1000 * 60)) / 1000);
 
         const daysParis = Math.floor(distanceParis / (1000 * 60 * 60 * 24));
         const hoursParis = Math.floor((distanceParis % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
         const minutesParis = Math.floor((distanceParis % (1000 * 60 * 60)) / (1000 * 60));
         const secondsParis = Math.floor((distanceParis % (1000 * 60)) / 1000);
 
+        const daysBelgique = Math.floor(distanceBelgique / (1000 * 60 * 60 * 24));
+        const hoursBelgique = Math.floor((distanceBelgique % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutesBelgique = Math.floor((distanceBelgique % (1000 * 60 * 60)) / (1000 * 60));
+        const secondsBelgique = Math.floor((distanceBelgique % (1000 * 60)) / 1000);
+
+        const daysLuxembourg = Math.floor(distanceLuxembourg / (1000 * 60 * 60 * 24));
+        const hoursLuxembourg = Math.floor((distanceLuxembourg % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutesLuxembourg = Math.floor((distanceLuxembourg % (1000 * 60 * 60)) / (1000 * 60));
+        const secondsLuxembourg = Math.floor((distanceLuxembourg % (1000 * 60)) / 1000);
+
+        const daysMontreal = Math.floor(distanceMontreal / (1000 * 60 * 60 * 24));
+        const hoursMontreal = Math.floor((distanceMontreal % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutesMontreal = Math.floor((distanceMontreal % (1000 * 60 * 60)) / (1000 * 60));
+        const secondsMontreal = Math.floor((distanceMontreal % (1000 * 60)) / 1000);
+
         document.getElementById("countdown").innerHTML = 
-            "LYON : " + daysLyon + "<span class='unit'>j</span> " + hoursLyon + "<span class='unit'>h</span> " + minutesLyon + "<span class='unit'>m</span> " + secondsLyon + "<span class='unit'>s</span>" +
+            "Barcelone : " + daysBarcelone + "<span class='unit'>j</span> " + hoursBarcelone + "<span class='unit'>h</span> " + minutesBarcelone + "<span class='unit'>m</span> " + secondsBarcelone + "<span class='unit'>s</span>" +
             "<br>" +
-            "PARIS : " + daysParis + "<span class='unit'>j</span> " + hoursParis + "<span class='unit'>h</span> " + minutesParis + "<span class='unit'>m</span> " + secondsParis + "<span class='unit'>s</span>";
-
-        if (distanceLyon < 0) {
-            document.getElementById("countdown").innerHTML = "LYON SHOWTIME !" +
+            "Lyon : " + daysLyon + "<span class='unit'>j</span> " + hoursLyon + "<span class='unit'>h</span> " + minutesLyon + "<span class='unit'>m</span> " + secondsLyon + "<span class='unit'>s</span>" +
             "<br>" +
-            "PARIS : " + daysParis + "<span class='unit'>j</span> " + hoursParis + "<span class='unit'>h</span> " + minutesParis + "<span class='unit'>m</span> " + secondsParis + "<span class='unit'>s</span>";
-        }
+            "Milan : " + daysMilan + "<span class='unit'>j</span> " + hoursMilan + "<span class='unit'>h</span> " + minutesMilan + "<span class='unit'>m</span> " + secondsMilan + "<span class='unit'>s</span>" +
+            "<br>" +
+            "Paris : " + daysParis + "<span class='unit'>j</span> " + hoursParis + "<span class='unit'>h</span> " + minutesParis + "<span class='unit'>m</span> " + secondsParis + "<span class='unit'>s</span>";
+            "<br>" +
+            "Bruxelles : " + daysBelgique + "<span class='unit'>j</span> " + hoursBelgique + "<span class='unit'>h</span> " + minutesBelgique + "<span class='unit'>m</span> " + secondsBelgique + "<span class='unit'>s</span>";
+            "<br>" +
+            "Luxembourg : " + daysLuxembourg + "<span class='unit'>j</span> " + hoursLuxembourg + "<span class='unit'>h</span> " + minutesLuxembourg + "<span class='unit'>m</span> " + secondsLuxembourg + "<span class='unit'>s</span>";
+            "<br>" +
+            "Montréal : " + daysMontreal + "<span class='unit'>j</span> " + hoursMontreal + "<span class='unit'>h</span> " + minutesMontreal + "<span class='unit'>m</span> " + secondsMontreal + "<span class='unit'>s</span>";
 
-        if (distanceParis < 0) {
-            clearInterval(timer);
-            document.getElementById("countdown").innerHTML = "PARIS SHOWTIME !";
-        }
-    }, 1000);
+
+            }, 1000);
 </script>
 </body>
 </html>
