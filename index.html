@@ -65,6 +65,7 @@ body {
     const targetDateBelgique = new Date("2027-03-26T20:00:00+01:00").getTime();
     const targetDateLuxembourg = new Date("2027-03-27T20:00:00+01:00").getTime();
     const targetDateLondres = new Date("2027-04-02T20:00:00+00:00").getTime();
+    const targetDateOttawa = new Date("2027-05-08T20:00:00-05:00").getTime();
     const targetDateMontreal = new Date("2027-05-09T20:00:00-05:00").getTime();
 
     const timer = setInterval(function() {
@@ -82,6 +83,7 @@ body {
         const distanceBelgique = (targetDateBelgique - now) - offset;
         const distanceLuxembourg = (targetDateLuxembourg - now) - offset;
         const distanceLondres = (targetDateLondres - now) - offset;
+        const distanceOttawa = (targetDateOttawa - now) - offset;
         const distanceMontreal = (targetDateMontreal - now) - offset;
 
         const daysMexico = Math.floor(distanceMexico / (1000 * 60 * 60 * 24));
@@ -124,6 +126,11 @@ body {
         const minutesLondres = Math.floor((distanceLondres % (1000 * 60 * 60)) / (1000 * 60));
         const secondsLondres = Math.floor((distanceLondres % (1000 * 60)) / 1000);
 
+        const daysOttawa = Math.floor(distanceOttawa / (1000 * 60 * 60 * 24));
+        const hoursOttawa = Math.floor((distanceOttawa % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutesOttawa = Math.floor((distanceOttawa % (1000 * 60 * 60)) / (1000 * 60));
+        const secondsOttawa = Math.floor((distanceOttawa % (1000 * 60)) / 1000);
+
         const daysMontreal = Math.floor(distanceMontreal / (1000 * 60 * 60 * 24));
         const hoursMontreal = Math.floor((distanceMontreal % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
         const minutesMontreal = Math.floor((distanceMontreal % (1000 * 60 * 60)) / (1000 * 60));
@@ -145,6 +152,8 @@ body {
             "Luxembourg : " + daysLuxembourg + "<span class='unit'>j</span> " + hoursLuxembourg + "<span class='unit'>h</span> " + minutesLuxembourg + "<span class='unit'>m</span> " + secondsLuxembourg + "<span class='unit'>s</span>" +
             "<br>" +
             "Londres : " + daysLondres + "<span class='unit'>j</span> " + hoursLondres + "<span class='unit'>h</span> " + minutesLondres + "<span class='unit'>m</span> " + secondsLondres + "<span class='unit'>s</span>" +
+            "<br>" +
+            "Ottawa : " + daysOttawa + "<span class='unit'>j</span> " + hoursOttawa + "<span class='unit'>h</span> " + minutesOttawa + "<span class='unit'>m</span> " + secondsOttawa + "<span class='unit'>s</span>" +
             "<br>" +
             "Montréal : " + daysMontreal + "<span class='unit'>j</span> " + hoursMontreal + "<span class='unit'>h</span> " + minutesMontreal + "<span class='unit'>m</span> " + secondsMontreal + "<span class='unit'>s</span>";
 
