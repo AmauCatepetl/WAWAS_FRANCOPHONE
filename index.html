@@ -57,6 +57,7 @@ body {
 
     <script>
     // Dates cibles (Mars = Heure d'hiver en France, soit UTC+1)
+    const targetDateMexico = new Date("2027-02-05T20:00:00-07:00").getTime();
     const targetDateBarcelone = new Date("2027-03-10T20:00:00+01:00").getTime();
     const targetDateLyon = new Date("2027-03-12T20:00:00+01:00").getTime();
     const targetDateMilan = new Date("2027-03-14T20:00:00+01:00").getTime();
@@ -72,6 +73,7 @@ body {
         const isDaylightSaving = new Date().getTimezoneOffset() < -60;
         const offset = isDaylightSaving ? 3600000 : 0;
 
+        const distanceMexico = (targetDateMexico - now) - offset;
         const distanceBarcelone = (targetDateBarcelone - now) - offset;
         const distanceLyon = (targetDateLyon - now) - offset;
         const distanceMilan = (targetDateMilan - now) - offset;
@@ -80,6 +82,11 @@ body {
         const distanceLuxembourg = (targetDateLuxembourg - now) - offset;
         const distanceMontreal = (targetDateMontreal - now) - offset;
 
+        const daysMexico = Math.floor(distanceMexico / (1000 * 60 * 60 * 24));
+        const hoursMexico = Math.floor((distanceMexico % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutesMexico = Math.floor((distanceMexico % (1000 * 60 * 60)) / (1000 * 60));
+        const secondsMexico = Math.floor((distanceMexico % (1000 * 60)) / 1000);
+        
         const daysBarcelone = Math.floor(distanceBarcelone / (1000 * 60 * 60 * 24));
         const hoursBarcelone = Math.floor((distanceBarcelone % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
         const minutesBarcelone = Math.floor((distanceBarcelone % (1000 * 60 * 60)) / (1000 * 60));
@@ -116,6 +123,8 @@ body {
         const secondsMontreal = Math.floor((distanceMontreal % (1000 * 60)) / 1000);
 
         document.getElementById("countdown").innerHTML = 
+            "Mecico : " + daysMexico + "<span class='unit'>j</span> " + hoursMexico + "<span class='unit'>h</span> " + minutesMexico + "<span class='unit'>m</span> " + secondsMexico + "<span class='unit'>s</span>" +
+            "<br>" +
             "Barcelone : " + daysBarcelone + "<span class='unit'>j</span> " + hoursBarcelone + "<span class='unit'>h</span> " + minutesBarcelone + "<span class='unit'>m</span> " + secondsBarcelone + "<span class='unit'>s</span>" +
             "<br>" +
             "Lyon : " + daysLyon + "<span class='unit'>j</span> " + hoursLyon + "<span class='unit'>h</span> " + minutesLyon + "<span class='unit'>m</span> " + secondsLyon + "<span class='unit'>s</span>" +
